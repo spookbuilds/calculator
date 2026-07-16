@@ -163,4 +163,45 @@ document.addEventListener("keydown", (event) => {
 
     }
 
+    else if (["+", "-", "*", "/"].includes(event.key)) {
+
+    firstNumber = Number(currentNumber);
+    operator = event.key;
+    currentNumber = "";
+    display.textContent = "";
+
+    }
+
+    else if (event.key === "Enter") {
+
+    secondNumber = Number(currentNumber);
+
+    let result = operate(operator, firstNumber, secondNumber);
+
+    display.textContent = result;
+
+    currentNumber = result;
+    calculationComplete = true;
+
+    }
+
+    else if (event.key === "Backspace") {
+
+    currentNumber = currentNumber.slice(0, -1);
+
+    display.textContent = currentNumber;
+
+    }
+
+    else if (event.key === "Escape") {
+
+    firstNumber = null;
+    secondNumber = null;
+    operator = null;
+    currentNumber = "";
+    calculationComplete = false;
+    display.textContent = "0";
+
+    }
+
 });
